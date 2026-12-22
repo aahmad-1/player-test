@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Player test 2</title>
+<p><input id="id" value="6718335390845095173" size="24"> <button id="go">Load video</button></p>
+<div style="display:flex;gap:24px">
+  <div><h3>A: player/v1</h3><iframe id="a" width="325" height="578" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+  <div><h3>B: embed/v2</h3><iframe id="b" width="325" height="740" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+</div>
+<pre id="log"></pre>
+<script>
+  const $ = id => document.getElementById(id);
+  const load = () => {
+    const v = $('id').value.trim();
+    if (!/^\d+$/.test(v)) return;
+    $('log').textContent = '';
+    $('a').src = 'https://www.tiktok.com/player/v1/' + v + '?description=1&music_info=1';
+    $('b').src = 'https://www.tiktok.com/embed/v2/' + v;
+  };
+  addEventListener('message', e => {
+    if (e.origin === 'https://www.tiktok.com') $('log').textContent += JSON.stringify(e.data) + '\n';
+  });
+  $('go').onclick = load;
+  load();
+</script>
